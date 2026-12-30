@@ -2,6 +2,8 @@
 
 **Catch silent scraper drift before wrong data reaches production.**
 
+[Product site](https://yuanqi2026.github.io/scraper-sentinel/) · [Founding pilot](mailto:yuanqi47003@gmail.com?subject=ScraperSentinel%20Founding%20Pilot) · [Source](https://github.com/yuanqi2026/scraper-sentinel)
+
 Scrapers often fail quietly. A site refactor changes a price from `$129.99` to
 `129.99 USD`, renames an API field from `price` to `salePrice`, or starts
 returning the same node for every record. HTTP status is still `200`, so normal
@@ -222,6 +224,12 @@ The open-source monitor is the adoption wedge. Planned commercial layers:
 - Reviewed multi-field patch generation and GitHub pull requests
 - Regression fixture packs and repair-success benchmarks
 - Slack, email, PagerDuty and webhook alerts
+
+During the v0.1 preview, a limited **Founding Pilot** is available for
+$99/month: we help instrument up to 10 pipelines, review baselines and tune
+drift thresholds for the team. Email
+[yuanqi47003@gmail.com](mailto:yuanqi47003@gmail.com?subject=ScraperSentinel%20Founding%20Pilot)
+with one example pipeline to apply.
 
 This project is intended for public or properly authorized data sources. It
 does not bypass authentication, CAPTCHAs or access controls.
