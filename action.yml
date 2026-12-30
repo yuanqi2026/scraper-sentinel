@@ -1,0 +1,42 @@
+name: ScraperSentinel Drift Check
+description: Catch silent scraper and API schema drift, with evidence-backed repair candidates.
+branding:
+  icon: radar
+  color: green
+
+inputs:
+  config:
+    description: Path to the ScraperSentinel YAML config
+    required: false
+    default: sentinel.yml
+  report:
+    description: Path for the Markdown incident report
+    required: false
+    default: sentinel-report.md
+  fail-on:
+    description: Minimum severity that fails the check (low, medium, high, critical, never)
+    required: false
+    default: high
+
+runs:
+  using: composite
+  steps:
+    - name: Install ScraperSentinel
+      shell: bash
+      run: python3 -m pip install --disable-pip-version-check "${{ github.action_path }}"
+    - name: Check monitored source for drift
+      shell: bash
+      run: |
+        sentinel check \
+          --config "${{ inputs.config }}" \
+          --report "${{ inputs.report }}" \
+          --json-out "sentinel-report.json" \
+          --fail-on "${{ inputs.fail-on }}"
+    - name: Add report to job summary
+      if: always()
+      shell: bash
+      run: |
+        if [ -f "${{ inputs.report }}" ]; then
+          cat "${{ inputs.report }}" >> "$GITHUB_STEP_SUMMARY"
+        fi
+
