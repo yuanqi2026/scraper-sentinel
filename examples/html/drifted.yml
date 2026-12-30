@@ -1,0 +1,34 @@
+version: 1
+monitor:
+  name: northstar-product-catalog
+  source:
+    type: file
+    path: drifted.html
+    base_url: https://shop.example.test
+  extraction:
+    format: html
+    item_selector: ".product-card"
+    fields:
+      - name: title
+        selector: "h2.product-title a.product-link"
+        attr: text
+        type: string
+      - name: price
+        selector: ".price-box span.price.current-price"
+        attr: text
+        type: number
+      - name: product_url
+        selector: "h2.product-title a.product-link"
+        attr: href
+        type: url
+      - name: stock
+        selector: ".stock-status"
+        attr: text
+        type: string
+  drift:
+    missing_rate_increase: 0.10
+    empty_rate_increase: 0.15
+    median_shift_pct: 0.25
+    unique_drop_pct: 0.40
+  store_dir: .sentinel
+
