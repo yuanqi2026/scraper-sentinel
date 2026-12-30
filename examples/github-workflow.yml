@@ -1,0 +1,29 @@
+name: Scraper drift canary
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  sentinel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Commit your reviewed sentinel.yml and examples/fixtures as needed.
+      # The baseline lives under .sentinel/<monitor>/baseline.json.
+      - uses: yuanqi2026/scraper-sentinel@main
+        with:
+          config: sentinel.yml
+          report: sentinel-report.md
+          fail-on: high
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scraper-sentinel-report
+          path: |
+            sentinel-report.md
+            sentinel-report.json
+
