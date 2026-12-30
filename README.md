@@ -2,7 +2,7 @@
 
 **Catch silent scraper drift before wrong data reaches production.**
 
-[Product site](https://yuanqi2026.github.io/scraper-sentinel/) · [Founding pilot](mailto:yuanqi47003@gmail.com?subject=ScraperSentinel%20Founding%20Pilot) · [Source](https://github.com/yuanqi2026/scraper-sentinel)
+[Product site](https://yuanqi2026.github.io/scraper-sentinel/) · [Run on Apify](https://apify.com/yuanqi2026/scraper-sentinel-drift-monitor) · [Founding pilot](mailto:yuanqi47003@gmail.com?subject=ScraperSentinel%20Founding%20Pilot) · [Source](https://github.com/yuanqi2026/scraper-sentinel)
 
 Scrapers often fail quietly. A site refactor changes a price from `$129.99` to
 `129.99 USD`, renames an API field from `price` to `salePrice`, or starts
@@ -16,9 +16,11 @@ concrete selector or JSON path repairs. Candidate repairs are advisory: a human
 or CI job can validate them before changing production code.
 
 > Status: **v0.1 developer preview**. Core capture, drift detection, diagnostics
-> and repair candidates work on HTML and JSON sources. Hosted fleet dashboards,
-> LLM-generated pull requests and billing are not part of this open-source
-> preview.
+> and repair candidates work on HTML and JSON sources. The MIT core remains
+> local-first and free. A pay-as-you-go managed runner is available on
+> [Apify](https://apify.com/yuanqi2026/scraper-sentinel-drift-monitor) for
+> **$0.05 per successful pipeline check**. Hosted fleet dashboards and
+> LLM-generated pull requests remain on the roadmap.
 
 ## What it catches
 
@@ -41,6 +43,10 @@ statistics, short samples and structural fingerprints.
 ## Quick start
 
 Requires Python 3.9+.
+
+Run it without installing locally:
+
+[Run ScraperSentinel on Apify](https://apify.com/yuanqi2026/scraper-sentinel-drift-monitor)
 
 ```bash
 cd scraper-sentinel
