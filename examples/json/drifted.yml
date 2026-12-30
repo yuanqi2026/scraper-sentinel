@@ -1,0 +1,27 @@
+version: 1
+monitor:
+  name: vendor-inventory-api
+  source:
+    type: file
+    path: drifted.json
+  extraction:
+    format: json
+    fields:
+      - name: sku
+        path: "data.items[].sku"
+        type: string
+      - name: price
+        path: "data.items[].price"
+        type: number
+      - name: available
+        path: "data.items[].stock.available"
+        type: number
+      - name: warehouse
+        path: "data.items[].warehouse.name"
+        type: string
+  drift:
+    missing_rate_increase: 0.10
+    median_shift_pct: 0.25
+    unique_drop_pct: 0.40
+  store_dir: .sentinel
+

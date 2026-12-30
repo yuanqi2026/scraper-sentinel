@@ -1,0 +1,11 @@
+{
+  "data": {
+    "items": [
+      {"sku": "A-100", "salePrice": "129.99 USD", "inventory": {"available": 14}, "warehouse": {"name": "West Coast"}},
+      {"sku": "A-101", "salePrice": "49.50 USD", "inventory": {"available": 8}, "warehouse": {"name": "West Coast"}},
+      {"sku": "A-102", "salePrice": "18.00 USD", "inventory": {"available": 43}, "warehouse": {"name": "Midwest"}},
+      {"sku": "A-103", "salePrice": "72.00 USD", "inventory": {"available": 5}, "warehouse": {"name": "East Coast"}},
+      {"sku": "A-104", "salePrice": "35.25 USD", "inventory": {"available": 19}, "warehouse": {"name": "Midwest"}}
+    ]
+  }
+}
