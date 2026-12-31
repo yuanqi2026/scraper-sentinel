@@ -4,6 +4,8 @@
 
 [Product site](https://yuanqi2026.github.io/scraper-sentinel/) · [Run on Apify](https://apify.com/yuanqi2026/scraper-sentinel-drift-monitor) · [Founding pilot](mailto:yuanqi47003@gmail.com?subject=ScraperSentinel%20Founding%20Pilot) · [Source](https://github.com/yuanqi2026/scraper-sentinel)
 
+[Download a sample incident report](docs/sample-report.md) · [Request a free public-source review](mailto:yuanqi47003@gmail.com?subject=ScraperSentinel%20free%20drift%20review)
+
 Scrapers often fail quietly. A site refactor changes a price from `$129.99` to
 `129.99 USD`, renames an API field from `price` to `salePrice`, or starts
 returning the same node for every record. HTTP status is still `200`, so normal
