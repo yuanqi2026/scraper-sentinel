@@ -18,6 +18,8 @@ code,pre,.mono-chip{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menl
 .nav-links{display:flex;gap:32px;color:#b7c9d1;font-size:14px}
 .nav-links a{transition:.2s}.nav-links a:hover{color:white}
 .nav-actions,.hero-ctas{display:flex;gap:12px;align-items:center}
+.hero-ctas-secondary{margin-top:12px;flex-wrap:wrap}
+.hero-ctas-secondary .btn{font-size:13px;padding:10px 14px;border-color:rgba(79,228,173,.3)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:11px;border:1px solid transparent;font-weight:700;font-size:14px;transition:transform .18s,background .18s,border-color .18s}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:var(--mint);color:#04231b;box-shadow:0 8px 28px rgba(50,222,160,.16)}
@@ -114,6 +116,10 @@ h1{font-size:clamp(44px,5.2vw,72px);line-height:1.03;letter-spacing:-3.4px;margi
 .price-card p{font-size:13px;color:#93abb5;min-height:50px}
 .price-card ul{list-style:none;padding:0;margin:8px 0 26px;display:grid;gap:11px;font-size:13px;color:#c5d5db;flex:1}
 .price-card li:before{content:"✓";color:var(--mint);font-weight:900;margin-right:8px}
+.service-links{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.service-link{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 19px;border:1px solid rgba(79,228,173,.28);border-radius:12px;background:rgba(13,38,47,.72);transition:transform .18s,border-color .18s,background .18s}
+.service-link:hover{transform:translateY(-2px);border-color:var(--mint);background:rgba(16,53,56,.9)}
+.service-link span{display:flex;flex-direction:column;gap:3px}.service-link b{font-size:14px}.service-link small{font-size:11px;color:#91aab5}.service-link strong{color:var(--mint);font-size:12px;white-space:nowrap}
 .pricing-note{text-align:center;color:#718d99;font-size:12px;margin:23px auto 0;max-width:780px}
 .pilot-section{padding-top:90px;padding-bottom:110px}
 .pilot-card{background:linear-gradient(125deg,#102e2b,#0d2131 62%);border:1px solid #275552;border-radius:22px;padding:44px;display:grid;grid-template-columns:1.4fr .8fr;gap:35px;align-items:center}
@@ -122,5 +128,5 @@ h1{font-size:clamp(44px,5.2vw,72px);line-height:1.03;letter-spacing:-3.4px;margi
 footer{border-top:1px solid #17313f;margin-top:30px}.footer-inner{max-width:var(--max);margin:auto;padding:32px 24px;display:flex;align-items:center;gap:24px;color:#718b97;font-size:12px}.footer-inner p{margin:0;flex:1}.footer-links{display:flex;gap:20px}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}.delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}.delay-3{transition-delay:.24s}
 @media(max-width:1000px){.nav-links{display:none}.hero{grid-template-columns:1fr;padding-top:66px}.hero-visual{max-width:720px;margin:auto;width:100%}.demo-grid{grid-template-columns:1fr 1fr}.incident-panel{grid-column:1/-1}.steps{grid-template-columns:1fr 1fr}.split-section{grid-template-columns:1fr}.pilot-card{grid-template-columns:1fr}}
-@media(max-width:720px){.nav{padding:0 15px}.nav-actions .btn-ghost{display:none}.hero,.section{padding-left:18px;padding-right:18px}.hero{padding-top:50px}.three-grid,.pricing-grid,.steps{grid-template-columns:1fr}.demo-grid{grid-template-columns:1fr}.demo-file{display:none}.float-a{right:-4px}.float-b{left:-5px}.float-c{right:-3px}.terminal-body{font-size:10px}.logo-strip{justify-content:center}.pilot-card{padding:27px}.footer-inner{align-items:flex-start;flex-direction:column}.check-list{grid-template-columns:1fr}}
+@media(max-width:720px){.nav{padding:0 15px}.nav-actions .btn-ghost{display:none}.hero,.section{padding-left:18px;padding-right:18px}.hero{padding-top:50px}.three-grid,.pricing-grid,.steps,.service-links{grid-template-columns:1fr}.demo-grid{grid-template-columns:1fr}.demo-file{display:none}.float-a{right:-4px}.float-b{left:-5px}.float-c{right:-3px}.terminal-body{font-size:10px}.logo-strip{justify-content:center}.pilot-card{padding:27px}.footer-inner{align-items:flex-start;flex-direction:column}.check-list{grid-template-columns:1fr}}
 
