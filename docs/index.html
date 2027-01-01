@@ -24,6 +24,7 @@
         <div class="nav-links">
           <a href="#why">Why monitors miss it</a>
           <a href="#demo">Live incident</a>
+          <a href="#quickstart">5-minute test</a>
           <a href="#how">How it works</a>
           <a href="#pricing">Pricing</a>
         </div>
@@ -88,6 +89,36 @@
       <section class="logo-strip reveal">
         <span>Built for teams running</span>
         <strong>Scrapy</strong><strong>Playwright</strong><strong>Puppeteer</strong><strong>Crawlee</strong><strong>requests + BeautifulSoup</strong><strong>custom API clients</strong>
+      </section>
+
+      <section class="section quickstart-section" id="quickstart">
+        <div class="section-heading reveal">
+          <div class="kicker">TRY IT WITHOUT A SALES CALL</div>
+          <h2>See a drift report in five minutes.<br><span class="muted">Choose local CI or a hosted run.</span></h2>
+        </div>
+        <div class="quickstart-grid">
+          <article class="quickstart-card reveal">
+            <div class="quickstart-head"><span class="quickstart-number">01</span><span class="quickstart-label">LOCAL · FREE</span></div>
+            <h3>Run it in your own repository</h3>
+            <p>Nothing is uploaded by the open-source CLI. Capture a baseline, change one selector in the fixture, and inspect the generated Markdown incident.</p>
+            <pre><code>git clone https://github.com/yuanqi2026/scraper-sentinel.git
+cd scraper-sentinel
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+sentinel capture -c examples/html/sentinel.yml
+sentinel check -c examples/html/drifted.yml --report /tmp/sentinel-report.md</code></pre>
+            <a class="btn btn-ghost full" href="https://github.com/yuanqi2026/scraper-sentinel/tree/main/examples" target="_blank" rel="noreferrer">Open runnable examples ↗</a>
+          </article>
+          <article class="quickstart-card featured reveal delay-1">
+            <div class="quickstart-head"><span class="quickstart-number">02</span><span class="quickstart-label">HOSTED · PAY AS YOU GO</span></div>
+            <h3>Run one public-source check on Apify</h3>
+            <p>Use the prebuilt actor when you want a hosted check. The actor charges only for successful pipeline checks; there is no ScraperSentinel subscription.</p>
+            <div class="cost-callout"><strong>$0.05</strong><span>per successful check<br><b>$50 / 1,000 checks</b></span></div>
+            <a class="btn btn-primary full" href="https://apify.com/yuanqi2026/scraper-sentinel-drift-monitor" target="_blank" rel="noreferrer">Open the Apify runner ↗</a>
+            <a class="quick-link" href="sample-report.md">Read the sample report first ↗</a>
+          </article>
+        </div>
       </section>
 
       <section class="section why" id="why">
@@ -175,6 +206,23 @@
               <div class="incident-footer">Advisory suggestion · human review before applying</div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="section comparison-section">
+        <div class="section-heading reveal">
+          <div class="kicker">WHY THIS LAYER EXISTS</div>
+          <h2>Structure changed is only the first signal.<br><span class="muted">Your pipeline needs to know what became wrong.</span></h2>
+        </div>
+        <div class="comparison-table reveal" role="table" aria-label="Monitoring approach comparison">
+          <div class="comparison-row comparison-head" role="row">
+            <span role="columnheader">Signal</span><span role="columnheader">Uptime check</span><span role="columnheader">DOM fingerprint</span><span role="columnheader">ScraperSentinel</span>
+          </div>
+          <div class="comparison-row" role="row"><span role="rowheader">HTTP 200 but empty price</span><span>—</span><span>Sometimes</span><strong>Field incident</strong></div>
+          <div class="comparison-row" role="row"><span role="rowheader">Number → formatted string</span><span>—</span><span>Rarely</span><strong>Type + range drift</strong></div>
+          <div class="comparison-row" role="row"><span role="rowheader">Record count collapse</span><span>—</span><span>Not by default</span><strong>Severity + evidence</strong></div>
+          <div class="comparison-row" role="row"><span role="rowheader">Likely selector / path repair</span><span>—</span><span>—</span><strong>Candidate + confidence</strong></div>
+          <div class="comparison-row" role="row"><span role="rowheader">Run inside private CI</span><span>Vendor</span><span>Vendor</span><strong>Yes · MIT core</strong></div>
         </div>
       </section>
 
